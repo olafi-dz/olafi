@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>علفي — علفك على مقاس حيوانك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1a10;--g900:#0a2216;--g800:#0f3320;--g700:#1a4a2e;--g600:#216040;--g500:#2d7a52;--g200:#a8d5b8;--g100:#d6eedd;--g50:#edf7f1;--gold:#c9a84c;--gold4:#e2c46a;--gold1:#fdf3d7;--card:rgba(255,255,255,.9);--bg1:#f0f4f1;--bg2:#e8f0ea;--line:#e0e4e8;--mut:#5a6a74;--sh:0 2px 12px rgba(10,34,22,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ddeae2;--g50:#13251b;--g100:#1a3d28;--g200:#2a5c3f;--gold1:#2b2412;--card:rgba(26,38,32,.92);--bg1:#0c1510;--bg2:#101c15;--line:#2a3a31;--mut:#9fb3a8;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ddeae2;--g50:#13251b;--g100:#1a3d28;--g200:#2a5c3f;--gold1:#2b2412;--card:rgba(26,38,32,.92);--bg1:#0c1510;--bg2:#101c15;--line:#2a3a31;--mut:#9fb3a8;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo','Tajawal',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh;padding-bottom:96px}
+button,input,select{font-family:inherit}
+header{background:linear-gradient(135deg,var(--g900),var(--g700));color:#fff;padding:18px 16px 26px;border-radius:0 0 26px 26px;position:relative}
+header h1{margin:0;font-family:'Amiri',serif;font-size:1.7rem;color:var(--gold4)}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+#theme{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:6px 10px;cursor:pointer}
+main{padding:0 14px;margin-top:-14px;max-width:640px;margin-inline:auto}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--g600)}
+:root[data-theme="dark"] .card h2{color:var(--gold4)}
+.view{display:none}.view.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--g200);background:var(--g50);color:var(--ink);border-radius:14px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;border-color:var(--gold)}
+label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 5px;color:var(--mut)}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--g50);color:var(--ink);font-size:.95rem}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:14px;background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;box-shadow:0 4px 14px rgba(26,74,46,.35)}
+.btn.gold{background:linear-gradient(135deg,#a07825,var(--gold));color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mix{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.88rem}
+.mix b{min-width:118px;font-weight:600}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--g100);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g500),var(--gold));border-radius:6px}
+.mix span{min-width:36px;text-align:start;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--gold1);border-radius:12px;padding:10px;text-align:center;font-size:.75rem;color:var(--mut)}
+.sum strong{display:block;font-size:1.15rem;color:var(--ink)}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px;line-height:1.7}
+.steps{display:flex;margin-top:12px}
+.steps div{flex:1;text-align:center;font-size:.68rem;color:var(--mut);position:relative}
+.steps div:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--line);margin:0 auto 5px}
+.steps div.done:before{background:var(--gold)}.steps div.done{color:var(--ink);font-weight:700}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.hero div{background:var(--g50);border-radius:14px;padding:12px 6px;font-size:.78rem}
+.hero strong{display:block;font-size:1.5rem;font-family:'Amiri',serif;color:var(--g600)}
+nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:linear-gradient(135deg,rgba(7,24,16,.96),rgba(10,34,22,.98));border:1px solid rgba(226,196,106,.25);border-radius:22px;display:flex;box-shadow:0 8px 32px rgba(0,0,0,.4);max-width:620px;margin-inline:auto}
+nav button{flex:1;background:none;border:0;color:#9db8a8;padding:10px 4px 9px;font-size:.72rem;cursor:pointer}
+nav button span{display:block;font-size:1.3rem}
+nav button.on{color:var(--gold4);font-weight:700}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--g800);color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;font-size:.9rem}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <button id="theme" aria-label="تبديل الوضع الليلي">🌓</button>
+  <h1>🌿 علفي</h1>
+  <p>اختر حيوانك وهدفك، ونُحضّر لك علفاً أخضر على مقاسه</p>
+</header>
+<main>
+<section class="view on" id="v-home">
+  <div class="card"><h2>كيف تطلب؟</h2>
+    <div class="hero"><div><strong>١</strong>صف حيوانك وهدفك</div><div><strong>٢</strong>تصلك التركيبة والسعر</div><div><strong>٣</strong>نُحضّر العلف ونوصله</div></div>
+    <button class="btn" data-go="design">ابدأ تصميم علفك</button>
+  </div>
+  <div class="card"><h2>مكوّنات علفنا</h2>
+    <div class="note" style="margin:0">اختر تركيبة خضراء محلية (أزولا وعدس مائي وشعير مستنبت وتفل الزيتون والتمور)، أو مختلطة، أو صناعية كلاسيكية بالذرة والصوجا، مع مقارنة التكلفة.</div>
+  </div>
+</section>
+
+<section class="view" id="v-design">
+  <div class="card"><h2>حيوانك</h2>
+    <div class="chips" id="animals"></div>
+    <div class="row"><div><label for="heads">عدد الرؤوس</label><input id="heads" type="number" min="1" value="20" inputmode="numeric"></div>
+    <div><label for="days">مدة التموين (يوم)</label><select id="days"><option>15</option><option selected>30</option><option>60</option></select></div></div>
+  </div>
+  <div class="card"><h2>هدفك</h2><div class="chips" id="goals"></div></div>
+  <div class="card"><h2>نوع التركيبة</h2><div class="chips" id="modes"></div></div>
+  <div class="card" id="result"><h2>التركيبة المقترحة</h2><div id="mix"></div><div class="sum" id="sum"></div>
+    <div class="note" id="cmp"></div><div class="note">تركيبة مبدئية للتجربة، وتُراجع مع مختص تغذية قبل الإنتاج. الأسعار تقديرية.</div>
+    <button class="btn gold" data-go="order">اطلب هذا العلف</button>
+  </div>
+</section>
+
+<section class="view" id="v-order">
+  <div class="card"><h2>بيانات الطلب</h2>
+    <div class="note" id="orderSum" style="margin:0 0 4px"></div>
+    <div class="row"><div><label for="name">الاسم</label><input id="name" autocomplete="given-name"></div><div><label for="fname">اللقب</label><input id="fname" autocomplete="family-name"></div></div>
+    <div class="row"><div><label for="phone">الهاتف</label><input id="phone" type="tel" inputmode="tel"></div>
+    <div><label for="wilaya">الولاية</label><input id="wilaya"></div></div>
+    <label for="how">طريقة الاستلام</label><select id="how"><option>توصيل إلى المزرعة</option><option>استلام من المؤسسة</option></select>
+    <label for="note">ملاحظات (اختياري)</label><input id="note"><button class="btn" id="send">أرسل الطلب عبر واتساب</button>
+  </div>
+</section>
+
+<section class="view" id="v-done"><div class="card" style="text-align:center"><div style="font-size:2.6rem">✅</div><h2>جهّزنا طلبك</h2>
+  <p class="note">الرقم المرجعي: <b id="ref" style="font-size:1.1rem;color:var(--g600)"></b></p>
+  <p class="note">فُتح واتساب برسالة جاهزة، اضغط <b>إرسال</b> لتصلنا. سنتصل بك لتأكيد الطلب ونطلعك على مراحل تحضيره عبر واتساب.</p>
+  <button class="btn" id="again">لم يُفتح واتساب؟ افتحه مجدداً</button>
+  <button class="btn gold" data-go="design">طلب جديد</button></div></section>
+</main>
+
+<nav>
+  <button class="on" data-go="home"><span>🏠</span>الرئيسية</button>
+  <button data-go="design"><span>🧪</span>صمّم علفك</button>
+  <button id="navwa"><span>💬</span>تواصل</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+const ING={az:{n:'أزولا مجففة',p:25,c:40},du:{n:'عدس مائي مجفف',p:30,c:40},ba:{n:'شعير مستنبت مجفف',p:13,c:30},ol:{n:'تفل الزيتون',p:7,c:10},da:{n:'بقايا التمور',p:5,c:15},co:{n:'ذرة صفراء',p:8.5,c:55},so:{n:'كسبة الصوجا',p:46,c:95},br:{n:'نخالة القمح',p:15,c:30},su:{n:'كسبة عباد الشمس',p:30,c:60},mn:{n:'مكمّل فيتامينات ومعادن',p:0,c:250},ca:{n:'كلس (كربونات الكالسيوم)',p:0,c:8},sa:{n:'ملح',p:0,c:6}};
+const IND={fat:{co:52,so:15,br:20,su:10.5},milk:{co:45,so:22,br:18,su:12.5},grow:{co:42,so:26,br:17,su:12.5},cost:{co:40,so:8,br:35,su:14.5}};
+const M={mn:1,ca:1,sa:.5};
+const MODES={green:{n:'🌿 أخضر محلي'},hybrid:{n:'⚖️ مختلط'},ind:{n:'🏭 صناعي كلاسيكي'}};
+function mixOf(g,mo){const gm={},im=IND[g],r={},w=mo==='green'?[1,0]:mo==='hybrid'?[.5,.5]:[0,1];for(const k in GOALS[g].m)gm[k]=GOALS[g].m[k]*.975;new Set([...Object.keys(gm),...Object.keys(im)]).forEach(k=>{const v=(gm[k]||0)*w[0]+(im[k]||0)*w[1];if(v>0)r[k]=Math.round(v*10)/10});return{...r,...M}}
+function stats(m){let p=0,c=0;for(const k in m){p+=m[k]*ING[k].p/100;c+=m[k]*ING[k].c/100}return{p,c}}
+const GOALS={fat:{n:'تسمين',m:{az:15,du:10,ba:40,ol:15,da:20}},milk:{n:'زيادة الحليب',m:{az:20,du:15,ba:40,ol:10,da:15}},grow:{n:'نمو الصغار',m:{az:20,du:20,ba:40,ol:5,da:15}},cost:{n:'تقليل التكلفة',m:{az:10,du:5,ba:30,ol:30,da:25}}};
+const ANIMALS={sheep:{n:'🐑 غنم',d:1.2},goat:{n:'🐐 ماعز',d:1.0},cow:{n:'🐄 بقر',d:9},rabbit:{n:'🐇 أرانب',d:.15}};
+let S={a:'sheep',g:'fat',mo:'green',calc:null},orders=[];
+const $=id=>document.getElementById(id),root=document.documentElement;
+
+try{const t=localStorage.getItem('olafi-theme');if(t)root.dataset.theme=t}catch(e){}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function chips(id,obj,key){$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${S[key]===k}">${v.n}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.k;chips(id,obj,key);calc()}}
+function calc(){
+  const heads=Math.max(1,+$('heads').value||1),days=+$('days').value,m=mixOf(S.g,S.mo),per=ANIMALS[S.a].d;
+  const total=Math.round(heads*per*days);
+  const st=stats(m),ind=stats(mixOf(S.g,'ind')),prot=st.p,cost=st.c,cs=(m.co||0)+(m.so||0),save=Math.round((1-cost/ind.c)*100);
+  $('mix').innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,pc])=>`<div class="mix"><b>${ING[k].n}</b><div class="bar"><i style="width:${Math.min(100,pc*1.8)}%"></i></div><span>${pc}%</span></div>`).join('');
+  $('cmp').textContent=S.mo==='ind'?'هذه التركيبة الصناعية الكلاسيكية، وهي مرجع المقارنة.':`الذرة والكسبة ${cs.toFixed(0)}% فقط من التركيبة، وتكلفتها أقل بنحو ${save}% من الصناعية الكلاسيكية (تقديري).`;
+  $('sum').innerHTML=`<div><strong>${total}</strong>كغ للطلب</div><div><strong>${prot.toFixed(1)}%</strong>بروتين تقديري</div><div><strong>${Math.round(total*cost*1.25).toLocaleString('ar-DZ')}</strong>دج تقديري</div>`;
+  S.calc={heads,days,total,prot:prot.toFixed(1),price:Math.round(total*cost*1.25)};
+}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  if(v==='order')$('orderSum').textContent=`${ANIMALS[S.a].n} · ${S.calc.heads} رأس · ${GOALS[S.g].n} · ${MODES[S.mo].n} · ${S.calc.total} كغ لمدة ${S.calc.days} يوماً`;
+  scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+let lastRef='',lastN='',lastP='';
+$('send').onclick=()=>{
+  const n=($('name').value+' '+$('fname').value).trim(),p=$('phone').value.trim();
+  if(!$('name').value.trim()||!$('fname').value.trim()||!p){toast('أدخل الاسم واللقب ورقم الهاتف');return}
+  const d=new Date();
+  lastRef='ع'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+(Math.floor(Math.random()*900)+100);
+  lastN=n;lastP=p;$('ref').textContent=lastRef;sendWA(n,p,lastRef);go('done')};
+$('again').onclick=()=>sendWA(lastN,lastP,lastRef);
+$('navwa').onclick=()=>window.open('https://wa.me/'+OWNER,'_blank');
+const OWNER='213791986970';
+function sendWA(n,p,ref){
+ const c=S.calc,m=mixOf(S.g,S.mo),L=[];
+ L.push('*طلب علف جديد - علفي*','🔖 الرقم المرجعي: '+ref,'','👤 *الزبون*','الاسم واللقب: '+n,'الهاتف: '+p,'الولاية: '+($('wilaya').value.trim()||'-'),'الاستلام: '+$('how').value,'','🐾 *الحيوان والهدف*','النوع: '+ANIMALS[S.a].n,'العدد: '+c.heads+' رأس','المدة: '+c.days+' يوماً','الهدف: '+GOALS[S.g].n,'نوع التركيبة: '+MODES[S.mo].n,'','🧪 *الخلطة (النسبة والكمية)*');
+ Object.entries(m).sort((a,b)=>b[1]-a[1]).forEach(([k,pc])=>L.push('• '+ING[k].n+': '+pc+'% = '+(c.total*pc/100).toFixed(1)+' كغ'));
+ L.push('','الكمية الإجمالية: '+c.total+' كغ','البروتين التقديري: '+c.prot+'%','السعر التقديري: '+c.price.toLocaleString('ar-DZ')+' دج');
+ const nt=$('note').value.trim();if(nt)L.push('','📝 ملاحظات: '+nt);
+ const url='https://wa.me/'+OWNER+'?text='+encodeURIComponent(L.join('\n'));
+ const w=window.open(url,'_blank');if(!w)location.href=url;
+}
+$('heads').oninput=calc;$('days').onchange=calc;
+$('theme').onclick=()=>{const d=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);root.dataset.theme=d?'light':'dark';try{localStorage.setItem('olafi-theme',root.dataset.theme)}catch(e){}};
+chips('animals',ANIMALS,'a');chips('goals',GOALS,'g');chips('modes',MODES,'mo');calc();
+</script>
+</body>
+</html>

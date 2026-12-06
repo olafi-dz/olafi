@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2216">
+<title>علفي — علفك على مقاس حيوانك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1a10;--g900:#0a2216;--g800:#0f3320;--g700:#1a4a2e;--g600:#216040;--g500:#2d7a52;--g200:#a8d5b8;--g100:#d6eedd;--g50:#edf7f1;--gold:#c9a84c;--gold4:#e2c46a;--gold1:#fdf3d7;--card:rgba(255,255,255,.9);--bg1:#f0f4f1;--bg2:#e8f0ea;--line:#e0e4e8;--mut:#5a6a74;--err:#c0392b;--sh:0 2px 12px rgba(10,34,22,.10);color-scheme:light;
+  --f-body:'Cairo','Tajawal','Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;--f-head:'Amiri','Traditional Arabic','Noto Naskh Arabic',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ddeae2;--g50:#13251b;--g100:#1a3d28;--g200:#2a5c3f;--gold1:#2b2412;--card:rgba(26,38,32,.92);--bg1:#0c1510;--bg2:#101c15;--line:#2a3a31;--mut:#9fb3a8;--err:#ff7b6b;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ddeae2;--g50:#13251b;--g100:#1a3d28;--g200:#2a5c3f;--gold1:#2b2412;--card:rgba(26,38,32,.92);--bg1:#0c1510;--bg2:#101c15;--line:#2a3a31;--mut:#9fb3a8;--err:#ff7b6b;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f-body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+button,input,select{font-family:inherit}
+header{background:linear-gradient(135deg,var(--g900),var(--g700));color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 26px;border-radius:0 0 26px 26px;position:relative}
+header h1{margin:0;font-family:var(--f-head);font-size:1.7rem;color:var(--gold4)}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+#theme{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:6px 10px;cursor:pointer}
+main{padding:0 14px;margin-top:-14px;max-width:640px;margin-inline:auto}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--g600)}
+:root[data-theme="dark"] .card h2{color:var(--gold4)}
+.view{display:none}.view.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--g200);background:var(--g50);color:var(--ink);border-radius:14px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;border-color:var(--gold)}
+label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 5px;color:var(--mut)}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--g50);color:var(--ink);font-size:.95rem}
+input[aria-invalid="true"]{border-color:var(--err)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.err{color:var(--err);font-size:.75rem;margin-top:4px;min-height:1.1em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:14px;background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;box-shadow:0 4px 14px rgba(26,74,46,.35)}
+.btn.gold{background:linear-gradient(135deg,#a07825,var(--gold));color:#fff}
+.btn.ghost{background:var(--g50);color:var(--g600);border:1.5px solid var(--g200);box-shadow:none;padding:10px;font-size:.88rem}
+:root[data-theme="dark"] .btn.ghost{color:var(--gold4)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mix{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.88rem}
+.mix b{min-width:118px;font-weight:600}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--g100);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g500),var(--gold));border-radius:6px}
+.mix span{min-width:36px;text-align:start;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--gold1);border-radius:12px;padding:10px 6px;text-align:center;font-size:.72rem;color:var(--mut)}
+.sum strong{display:block;font-size:1.05rem;color:var(--ink)}
+.warn{list-style:none;margin:12px 0 0;padding:0}
+.warn li{background:var(--gold1);border-inline-start:4px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:.78rem;line-height:1.8}
+.warn li.ok{background:var(--g50);border-color:var(--g500)}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px;line-height:1.7}
+.steps{display:flex;margin:14px 0 4px}
+.steps div{flex:1;text-align:center;font-size:.68rem;color:var(--mut);position:relative}
+.steps div:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--line);margin:0 auto 5px}
+.steps div.done:before{background:var(--gold)}.steps div.done{color:var(--ink);font-weight:700}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.hero div{background:var(--g50);border-radius:14px;padding:12px 6px;font-size:.78rem}
+.hero strong{display:block;font-size:1.5rem;font-family:var(--f-head);color:var(--g600)}
+nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:linear-gradient(135deg,rgba(7,24,16,.96),rgba(10,34,22,.98));border:1px solid rgba(226,196,106,.25);border-radius:22px;display:flex;box-shadow:0 8px 32px rgba(0,0,0,.4);max-width:620px;margin-inline:auto}
+nav button{flex:1;background:none;border:0;color:#9db8a8;padding:10px 2px 9px;font-size:.66rem;cursor:pointer;border-radius:18px}
+nav button span{display:block;font-size:1.3rem}
+nav button:active{background:rgba(226,196,106,.15)}
+nav button.on{color:var(--gold4);font-weight:700}
+textarea{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--g50);color:var(--ink);font-size:.95rem;resize:none;font-family:inherit;line-height:1.6}
+textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.beta{display:inline-block;background:var(--gold);color:#fff;border-radius:8px;padding:1px 8px;font-size:.7rem;margin-inline-start:6px;vertical-align:middle}
+.chat{max-height:48vh;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;margin-top:12px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.88rem;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.msg.bot{align-self:flex-start;background:var(--g50);border:1px solid var(--line);border-end-start-radius:4px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--g700),var(--g600));color:#fff;border-end-end-radius:4px}
+.msg.sys{align-self:center;background:var(--gold1);color:var(--mut);font-size:.78rem;text-align:center}
+.alert{background:#fde8e5;color:#8a1f12;border:1.5px solid #e0584a;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.7;margin-top:10px;font-weight:600}
+:root[data-theme="dark"] .alert{background:#3a1a16;color:#ffb3a8;border-color:#a8453a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .alert{background:#3a1a16;color:#ffb3a8;border-color:#a8453a}}
+.askrow{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.askrow .btn{width:auto;margin:0;padding:12px 18px}
+.chip.sm{padding:6px 11px;font-size:.8rem}
+[hidden]{display:none!important}
+a.btn{display:block;text-align:center;text-decoration:none}
+.btn.sm{width:auto;margin:0;padding:6px 12px;font-size:.78rem;box-shadow:none}
+.acard{display:block;width:100%;text-align:start;background:var(--g50);border:1.5px solid var(--g200);border-radius:14px;padding:12px;margin-top:10px;color:var(--ink);cursor:pointer}
+.acard b{display:block;font-size:.95rem;margin-bottom:2px}
+.acard span{font-size:.78rem;color:var(--mut);line-height:1.6}
+.art h3{margin:16px 0 4px;font-size:.92rem;color:var(--g600)}
+:root[data-theme="dark"] .art h3{color:var(--gold4)}
+.art p{margin:0;font-size:.88rem;line-height:1.9;white-space:pre-wrap}
+.art img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:8px 0}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.arow small{display:block;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0 0}
+.chk input{width:auto}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--g800);color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;font-size:.9rem;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <button id="theme" aria-label="تبديل الوضع الليلي">🌓</button>
+  <h1>🌿 علفي</h1>
+  <p>اختر حيوانك وهدفك، ونُحضّر لك علفاً أخضر على مقاسه</p>
+</header>
+<main>
+<section class="view on" id="v-home">
+  <div class="card"><h2>كيف تطلب؟</h2>
+    <div class="hero"><div><strong>١</strong>صف حيوانك وهدفك</div><div><strong>٢</strong>تصلك التركيبة والسعر</div><div><strong>٣</strong>نُحضّر العلف ونوصله</div></div>
+    <button class="btn" data-go="design">ابدأ تصميم علفك</button>
+  </div>
+  <div class="card"><h2>مكوّنات علفنا</h2>
+    <div class="note" style="margin:0">اختر تركيبة خضراء محلية (أزولا وعدس مائي وشعير مستنبت وتفل الزيتون والتمور)، أو مختلطة، أو صناعية كلاسيكية بالذرة والصوجا، مع مقارنة التكلفة والتنبيه إلى ما يناسب كل حيوان.</div>
+  </div>
+</section>
+
+<section class="view" id="v-design">
+  <div class="card"><h2>حيوانك</h2>
+    <div class="chips" id="animals"></div>
+    <div class="row"><div><label for="heads">عدد الرؤوس</label><input id="heads" type="number" min="1" max="5000" value="20" inputmode="numeric"></div>
+    <div><label for="days">مدة التموين (يوم)</label><select id="days"><option>15</option><option selected>30</option><option>60</option></select></div></div>
+    <label for="size">حجم الحيوان</label><select id="size"></select>
+  </div>
+  <div class="card"><h2>هدفك</h2><div class="chips" id="goals"></div></div>
+  <div class="card"><h2>نوع التركيبة</h2><div class="chips" id="modes"></div></div>
+  <div class="card" id="result"><h2>التركيبة المقترحة</h2><div id="mix"></div><div class="sum" id="sum"></div>
+    <ul class="warn" id="warn" aria-live="polite"></ul>
+    <div class="note" id="cmp"></div>
+    <div class="note">القيم الغذائية والأسعار تقديرية وللتجربة، وتُراجع مع مختص تغذية قبل الإنتاج. السعر يشمل التحضير والتجفيف ولا يشمل التوصيل، ويُحدَّد عند تأكيد الطلب.</div>
+    <button class="btn gold" data-go="order">اطلب هذا العلف</button>
+  </div>
+</section>
+
+<section class="view" id="v-order">
+  <div class="card"><h2>بيانات الطلب</h2>
+    <div class="note" id="orderSum" style="margin:0 0 4px"></div>
+    <div class="row"><div><label for="name">الاسم</label><input id="name" autocomplete="given-name"></div><div><label for="fname">اللقب</label><input id="fname" autocomplete="family-name"></div></div>
+    <div class="row"><div><label for="phone">الهاتف</label><input id="phone" type="tel" inputmode="tel" placeholder="0X XX XX XX XX" autocomplete="tel" aria-describedby="perr"><div class="err" id="perr"></div></div>
+    <div><label for="wilaya">الولاية</label><input id="wilaya"></div></div>
+    <label for="how">طريقة الاستلام</label><select id="how"><option>توصيل إلى المزرعة</option><option>استلام من المؤسسة</option></select>
+    <label for="note">ملاحظات (اختياري)</label><input id="note" maxlength="300"><button class="btn" id="send">أرسل الطلب عبر واتساب</button>
+  </div>
+</section>
+
+<section class="view" id="v-done"><div class="card" style="text-align:center"><div style="font-size:2.6rem">✅</div><h2>جهّزنا طلبك</h2>
+  <p class="note">الرقم المرجعي: <b id="ref" style="font-size:1.1rem;color:var(--g600)"></b></p>
+  <p class="note">فُتح واتساب برسالة جاهزة، اضغط <b>إرسال</b> لتصلنا. سنتصل بك لتأكيد الطلب والسعر النهائي مع التوصيل.</p>
+  <button class="btn" id="again">لم يُفتح واتساب؟ افتحه مجدداً</button>
+  <button class="btn ghost" data-go="orders">تتبّع طلبي</button>
+  <button class="btn gold" data-go="design">طلب جديد</button></div></section>
+
+<section class="view" id="v-orders">
+  <div id="ordersList"></div>
+  <div class="note" style="padding:0 6px">الطلبات محفوظة على هذا الجهاز فقط. تتحدّث مراحل الطلب عندما نؤكده معك، وللاستفسار راسلنا بالرقم المرجعي.</div>
+</section>
+
+<section class="view" id="v-ask">
+  <div class="card"><h2>اسأل مرشد علفي <span class="beta">تجريبي</span></h2>
+    <div class="note" style="margin:0">اطرح انشغالك عن رعاية حيواناتك وتغذيتها وصحتها، وسيجيبك مرشد آلي بإرشادات عامة. لا يصف أدوية ولا جرعات ولا يغني عن الطبيب البيطري.</div>
+    <div class="row">
+      <div><label for="askAnimal">الحيوان</label><select id="askAnimal"><option value="sheep">🐑 غنم</option><option value="goat">🐐 ماعز</option><option value="cow">🐄 بقر</option><option value="rabbit">🐇 أرانب</option><option value="other">أخرى</option></select></div>
+      <div><label for="askAge">العمر</label><select id="askAge"><option value="unknown">غير محدد</option><option value="young">صغير / رضيع</option><option value="adult">بالغ</option></select></div>
+    </div>
+    <label>مواضيع سريعة</label>
+    <div class="chips" id="topics"></div>
+    <div class="alert" id="askAlert" hidden role="alert">⚠️ قد تكون حالة طارئة. لا تنتظر الرد الآلي، واتصل بالطبيب البيطري الآن.
+      <button class="btn gold" id="vetBtn" style="margin-top:8px">تحدث مع بيطري عبر واتساب</button>
+      <div style="font-weight:400;font-size:.78rem;margin-top:6px">يصله ملخص حالتك تلقائياً، وأرفق صورة للمنطقة المصابة في واتساب إن أمكن.</div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="askrow"><textarea id="askText" rows="2" maxlength="600" placeholder="اكتب سؤالك هنا…" aria-label="سؤالك"></textarea><button class="btn" id="askSend">إرسال</button></div>
+    <div class="note" id="askLeft"></div>
+    <div id="vetPick" hidden><label for="vetSel">اختر البيطري</label><select id="vetSel"></select></div>
+    <button class="btn ghost" id="vetBtn2">تحدث مع بيطري عبر واتساب</button>
+    <div class="note">📷 يصل البيطري ملخص حالتك تلقائياً. وقبل الضغط على «إرسال» في واتساب، أرفق صورة للمنطقة المصابة إن أمكن (اختياري)، فتساعده على فهم الحالة.</div>
+  </div>
+</section>
+
+<section class="view" id="v-learn">
+  <div class="card" id="learnList"><h2>ثقافة عامة 📚</h2>
+    <div class="note" style="margin:0">مقالات مبسّطة عن أمراض الحيوانات وطرق الوقاية والتربية. معلومات عامة لا تغني عن الطبيب البيطري.</div>
+    <div class="chips" id="learnFilter" style="margin-top:12px"></div>
+    <div id="learnItems"></div>
+  </div>
+  <div class="card art" id="learnArt" hidden></div>
+</section>
+
+<section class="view" id="v-admin">
+  <div class="card" id="admLogin"><h2>دخول الإدارة</h2>
+    <label for="admEmail">البريد الإلكتروني</label><input id="admEmail" type="email" autocomplete="username" dir="ltr">
+    <label for="admPass">كلمة المرور</label><input id="admPass" type="password" autocomplete="current-password" dir="ltr">
+    <div class="err" id="admErr" role="alert"></div>
+    <button class="btn" id="admGo">دخول</button>
+  </div>
+  <div id="admPanel" hidden>
+    <div class="card"><h2>الأطباء البيطريون</h2><div id="vetList"></div>
+      <div class="row"><div><label for="vName">الاسم</label><input id="vName" maxlength="60"></div><div><label for="vWil">الولاية</label><input id="vWil" maxlength="40"></div></div>
+      <label for="vPhone">رقم واتساب</label><input id="vPhone" type="tel" inputmode="tel" placeholder="0X XX XX XX XX" dir="ltr">
+      <div class="err" id="vErr"></div>
+      <button class="btn" id="vAdd">إضافة بيطري</button></div>
+    <div class="card"><h2>المقالات</h2><div id="artList"></div><button class="btn gold" id="aNew">+ مقال جديد</button></div>
+    <div class="card" id="aForm" hidden><h2 id="aFormTitle">مقال</h2>
+      <label for="aTitle">عنوان المقال (اسم المرض)</label><input id="aTitle" maxlength="120">
+      <label for="aAnimal">الحيوان</label><select id="aAnimal"><option value="all">كل الحيوانات</option><option value="sheep">🐑 غنم</option><option value="goat">🐐 ماعز</option><option value="cow">🐄 بقر</option><option value="rabbit">🐇 أرانب</option></select>
+      <label for="aSum">ملخص قصير</label><textarea id="aSum" rows="2" maxlength="300"></textarea>
+      <label for="aSym">الأعراض</label><textarea id="aSym" rows="4" maxlength="3000"></textarea>
+      <label for="aCause">الأسباب</label><textarea id="aCause" rows="3" maxlength="3000"></textarea>
+      <label for="aPrev">طرق الوقاية</label><textarea id="aPrev" rows="4" maxlength="3000"></textarea>
+      <label for="aAct">ما يفعله المربي الآن (إسعافات أولية)</label><textarea id="aAct" rows="4" maxlength="3000"></textarea>
+      <label for="aVet">متى يُستدعى البيطري</label><textarea id="aVet" rows="3" maxlength="1500"></textarea>
+      <label for="aImg">صورة (اختياري، تُضغط تلقائياً)</label><input id="aImg" type="file" accept="image/*">
+      <label class="chk" id="aImgRmL"><input id="aImgRm" type="checkbox"> إزالة الصورة الحالية</label>
+      <label for="aPdf">ملف PDF (اختياري، حتى 2 ميغابايت)</label><input id="aPdf" type="file" accept="application/pdf">
+      <label class="chk" id="aPdfRmL"><input id="aPdfRm" type="checkbox"> إزالة ملف PDF الحالي</label>
+      <div class="err" id="aErr"></div>
+      <button class="btn" id="aSave">حفظ المقال</button>
+      <button class="btn ghost" id="aCancel">إلغاء</button>
+      <button class="btn ghost" id="aDel" style="color:var(--err)">حذف المقال</button>
+    </div>
+    <button class="btn ghost" id="admOut">تسجيل الخروج</button>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button class="on" data-go="home" aria-label="الرئيسية"><span>🏠</span>الرئيسية</button>
+  <button data-go="design" aria-label="صمّم علفك"><span>🧪</span>علفك</button>
+  <button data-go="ask" aria-label="اسأل المرشد"><span>🩺</span>اسأل</button>
+  <button data-go="learn" aria-label="ثقافة عامة"><span>📚</span>ثقافة</button>
+  <button data-go="orders" aria-label="طلباتي"><span>🧾</span>طلباتي</button>
+  <button id="navwa" aria-label="تواصل عبر واتساب"><span>💬</span>تواصل</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== إعدادات يمكن تعديلها بسهولة =====
+   الأسعار (دج/كغ) موجودة داخل ING في الحقل c.
+   أو ضع ملف prices.json بجانب الصفحة لتحديثها دون لمس الكود:
+   {"prices":{"co":60,"so":100},"margin":1.3,"statuses":{"رقم-مرجعي":2}}
+   (statuses: 0 تم الاستلام، 1 قيد التحضير، 2 جاهز، 3 تم التسليم) */
+const CONFIG={margin:1.25,whatsapp:'213791986970',pricesUrl:'prices.json',maxHeads:5000,
+  chatUrl:'',          // رابط وسيط المحادثة (Worker) — اتركه فارغاً لإيقاف الميزة
+  vetWhatsapp:'',      // واتساب البيطري (اتركه فارغاً لاستعمال واتساب المؤسسة)
+  dailyAsks:15};       // حد الأسئلة اليومي لكل جهاز
+
+/*LOGIC*/
+// p بروتين %، c سعر دج/كغ، f ألياف خام %، e طاقة ميتابولية MJ/كغ، ca كالسيوم %، ph فوسفور % (قيم تقريبية للمادة الجافة)
+const ING={
+ az:{n:'أزولا مجففة',p:25,c:40,f:12,e:8,ca:1,ph:.5},
+ du:{n:'عدس مائي مجفف',p:30,c:40,f:10,e:9,ca:.5,ph:.6},
+ ba:{n:'شعير مستنبت مجفف',p:13,c:30,f:14,e:11,ca:.1,ph:.4},
+ ol:{n:'تفل الزيتون',p:7,c:10,f:35,e:5,ca:.5,ph:.1},
+ da:{n:'بقايا التمور',p:5,c:15,f:10,e:11,ca:.1,ph:.1},
+ co:{n:'ذرة صفراء',p:8.5,c:55,f:2.5,e:13.5,ca:.03,ph:.3},
+ so:{n:'كسبة الصوجا',p:46,c:95,f:6,e:12.5,ca:.3,ph:.65},
+ br:{n:'نخالة القمح',p:15,c:30,f:10,e:10,ca:.1,ph:1.1},
+ su:{n:'كسبة عباد الشمس',p:30,c:60,f:22,e:8,ca:.4,ph:1},
+ mn:{n:'مكمّل فيتامينات ومعادن',p:0,c:250,f:0,e:0,ca:15,ph:8},
+ ca:{n:'كلس (كربونات الكالسيوم)',p:0,c:8,f:0,e:0,ca:38,ph:0},
+ sa:{n:'ملح',p:0,c:6,f:0,e:0,ca:0,ph:0}
+};
+const IND={fat:{co:52,so:15,br:20,su:13},milk:{co:45,so:22,br:18,su:15},grow:{co:42,so:26,br:17,su:15},cost:{co:40,so:8,br:35,su:17}};
+const GOALS={
+ fat:{n:'تسمين',m:{az:12,du:8,ba:40,ol:10,da:30}},
+ milk:{n:'زيادة الحليب',m:{az:18,du:12,ba:35,ol:7,da:28}},
+ grow:{n:'نمو الصغار',m:{az:18,du:15,ba:37,ol:5,da:25}},
+ cost:{n:'تقليل التكلفة',m:{az:10,du:5,ba:35,ol:20,da:30}}
+};
+const M={mn:1,ca:1.5,sa:.5};
+const MODES={green:{n:'🌿 أخضر محلي'},hybrid:{n:'⚖️ مختلط'},ind:{n:'🏭 صناعي كلاسيكي'}};
+const ANIMALS={sheep:{n:'🐑 غنم',d:1.2},goat:{n:'🐐 ماعز',d:1.0},cow:{n:'🐄 بقر',d:9},rabbit:{n:'🐇 أرانب',d:.15}};
+const SIZES={s:{n:'صغير (≈٧٠٪ من المتوسط)',k:.7},m:{n:'متوسط',k:1},l:{n:'كبير (≈١٣٠٪ من المتوسط)',k:1.3}};
+// حدود مرجعية تقريبية لكل حيوان: مجال البروتين حسب الهدف، الألياف، أدنى طاقة، سقف تفل الزيتون، سقف الأزولا+العدس المائي، أدنى نسبة Ca:P
+const RULES={
+ sheep:{prot:{fat:[12,18],milk:[14,18],grow:[15,18],cost:[11,16]},fib:[6,18],me:9.5,ol:25,aq:35,cap:1.2},
+ goat:{prot:{fat:[12,18],milk:[14,18],grow:[15,18],cost:[11,16]},fib:[6,18],me:9.5,ol:25,aq:35,cap:1.2},
+ cow:{prot:{fat:[12,16],milk:[15,19],grow:[16,19],cost:[12,16]},fib:[6,18],me:10,ol:25,aq:35,cap:1.2},
+ rabbit:{prot:{fat:[16,18],milk:[17,19],grow:[16,18],cost:[14,18]},fib:[12,18],me:9.5,ol:8,aq:15,cap:1}
+};
+function mixOf(g,mo){
+ const gm=GOALS[g].m,im=IND[g],w=mo==='green'?[1,0]:mo==='hybrid'?[.5,.5]:[0,1],raw={};
+ new Set([...Object.keys(gm),...Object.keys(im)]).forEach(k=>{const v=(gm[k]||0)*w[0]+(im[k]||0)*w[1];if(v>0)raw[k]=v});
+ const msum=Object.values(M).reduce((a,b)=>a+b,0),f=(100-msum)/100,r={};
+ for(const k in raw)r[k]=Math.round(raw[k]*f*10)/10;
+ const big=Object.keys(r).sort((a,b)=>r[b]-r[a])[0],diff=Math.round((100-msum-Object.values(r).reduce((a,b)=>a+b,0))*10)/10;
+ r[big]=Math.round((r[big]+diff)*10)/10;
+ return{...r,...M};
+}
+function stats(m){const r={p:0,c:0,f:0,e:0,ca:0,ph:0};for(const k in m){const i=ING[k],x=m[k]/100;r.p+=x*i.p;r.c+=x*i.c;r.f+=x*i.f;r.e+=x*i.e;r.ca+=x*i.ca;r.ph+=x*i.ph}return r}
+function analyze(a,g,mo){
+ const m=mixOf(g,mo),st=stats(m),R=RULES[a],w=[],[pl,ph]=R.prot[g],[fl,fh]=R.fib;
+ if(st.p<pl)w.push(`البروتين (${st.p.toFixed(1)}%) أقل من المجال المناسب لهذا الهدف (${pl}–${ph}%). جرّب التركيبة المختلطة أو الصناعية.`);
+ else if(st.p>ph)w.push(`البروتين (${st.p.toFixed(1)}%) أعلى من المجال المناسب (${pl}–${ph}%)، وهذا يرفع التكلفة دون فائدة وقد يسبب اضطراباً هضمياً.`);
+ if(st.f<fl)w.push(`الألياف (${st.f.toFixed(1)}%) أقل من الحد الأدنى (${fl}%)${a==='rabbit'?': الأرانب حساسة جداً وقد تصاب باضطرابات هضمية. قدّم معها تبناً أو برسيماً جافاً دائماً':''}.`);
+ else if(st.f>fh)w.push(`الألياف (${st.f.toFixed(1)}%) مرتفعة (الحد ${fh}%)، فتنخفض الطاقة والاستفادة من العلف.`);
+ if(st.e<R.me)w.push(`الطاقة المقدّرة (${st.e.toFixed(1)} MJ/كغ) أقل من المطلوب (${R.me}). قد لا يكفي للتسمين أو الحليب، فزد التمور أو الشعير أو اختر مختلطاً.`);
+ if((m.ol||0)>R.ol)w.push(`تفل الزيتون (${m.ol}%) يتجاوز الحد المناسب لهذا الحيوان (${R.ol}%) بسبب اللجنين والدهون.`);
+ const aq=(m.az||0)+(m.du||0);
+ if(aq>R.aq)w.push(`الأزولا والعدس المائي معاً (${aq.toFixed(0)}%) فوق الحد المناسب (${R.aq}%).`);
+ const ratio=st.ph>0?st.ca/st.ph:99;
+ if(ratio<R.cap)w.push(`نسبة الكالسيوم إلى الفوسفور (${ratio.toFixed(1)}:1) منخفضة${a!=='rabbit'?'، وهذا يزيد خطر الحصى البولية عند الذكور':''}.`);
+ if(a==='rabbit')w.push('الأرانب: لا تُغيَّر تركيبتها فجأة، وأدخل أي تركيبة جديدة تدريجياً خلال ٧ أيام.');
+ if(g==='grow'&&a==='cow')w.push('العجول الصغيرة: تحتاج حليباً أو بديله وعلفاً خاصاً بالفطام، فهذه التركيبة للعجول بعد الفطام فقط.');
+ return{m,st,w};
+}
+/*END*/
+
+const STAGES=['تم الاستلام','قيد التحضير','جاهز','تم التسليم'];
+let S={a:'sheep',g:'fat',mo:'green',calc:null},orders=[],REMOTE={statuses:{}};
+const $=id=>document.getElementById(id),root=document.documentElement;
+
+try{const t=localStorage.getItem('olafi-theme');if(t)root.dataset.theme=t}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('olafi-orders')||'[]');if(Array.isArray(o))orders=o.filter(x=>x&&typeof x.ref==='string').slice(0,20)}catch(e){}
+function saveOrders(){try{localStorage.setItem('olafi-orders',JSON.stringify(orders))}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
+function chips(id,obj,key){$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${S[key]===k}">${v.n}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.k;chips(id,obj,key);calc()}}
+$('size').innerHTML=Object.entries(SIZES).map(([k,v])=>`<option value="${k}"${k==='m'?' selected':''}>${v.n}</option>`).join('');
+
+function calc(){
+  const heads=Math.min(CONFIG.maxHeads,Math.max(1,Math.floor(+$('heads').value)||1)),days=+$('days').value,sz=$('size').value,
+  per=ANIMALS[S.a].d*SIZES[sz].k,total=Math.round(heads*per*days),
+  {m,st,w}=analyze(S.a,S.g,S.mo),ind=stats(mixOf(S.g,'ind')),
+  kgPrice=Math.round(st.c*CONFIG.margin*10)/10,price=Math.round(total*st.c*CONFIG.margin),
+  cs=(m.co||0)+(m.so||0),save=Math.round((1-st.c/ind.c)*100);
+  $('mix').innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,pc])=>`<div class="mix"><b>${ING[k].n}</b><div class="bar"><i style="width:${Math.min(100,pc*1.8)}%"></i></div><span>${pc}%</span></div>`).join('');
+  $('cmp').textContent=S.mo==='ind'?'هذه التركيبة الصناعية الكلاسيكية، وهي مرجع المقارنة.':save>0?`الذرة والكسبة ${cs.toFixed(0)}% فقط من التركيبة، وتكلفتها أقل بنحو ${save}% من الصناعية الكلاسيكية (تقديري).`:`الذرة والكسبة ${cs.toFixed(0)}% من التركيبة. تكلفتها قريبة من الصناعية في هذا الاختيار.`;
+  $('sum').innerHTML=`<div><strong>${total.toLocaleString('ar-DZ')}</strong>كغ للطلب</div><div><strong>${st.p.toFixed(1)}%</strong>بروتين تقديري</div><div><strong>${price.toLocaleString('ar-DZ')}</strong>دج تقديري</div>`+
+   `<div><strong>${kgPrice.toLocaleString('ar-DZ')}</strong>دج / كغ</div><div><strong>${st.e.toFixed(1)}</strong>طاقة MJ/كغ</div><div><strong>${st.f.toFixed(1)}%</strong>ألياف تقديرية</div>`;
+  $('warn').innerHTML=w.length?w.map(x=>`<li>⚠️ ${x}</li>`).join(''):'<li class="ok">✅ القيم المقدّرة ضمن المجالات المرجعية لهذا الحيوان والهدف.</li>';
+  S.calc={heads,days,total,prot:st.p.toFixed(1),price,kgPrice,size:SIZES[sz].n.split(' ')[0]};
+}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('nav button[data-go]').forEach(b=>{const on=b.dataset.go===v;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  if(v==='order')$('orderSum').textContent=orderLine();
+  if(v==='orders')renderOrders();
+  if(v==='learn')openLearn();
+  scrollTo(0,0)}
+function orderLine(){const c=S.calc;return `${ANIMALS[S.a].n} · ${c.heads} رأس (${c.size}) · ${GOALS[S.g].n} · ${MODES[S.mo].n} · ${c.total} كغ لمدة ${c.days} يوماً`}
+function waOpen(url){const w=window.open(url,'_blank');if(!w)location.href=url}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ask]');if(a){waOpen('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('السلام عليكم، أستفسر عن طلبي رقم '+a.dataset.ask));return}
+  const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+function renderOrders(){
+  const el=$('ordersList');
+  if(!orders.length){el.innerHTML='<div class="card empty">لا توجد طلبات محفوظة على هذا الجهاز بعد.</div>';return}
+  el.innerHTML=orders.map(o=>{const st=Math.min(3,Math.max(0,+REMOTE.statuses[o.ref]||0));
+   return `<div class="card"><h2>${o.ref}</h2><div class="note" style="margin:0">${o.s}</div><div class="note">${o.price.toLocaleString('ar-DZ')} دج تقديري</div><div class="steps">${STAGES.map((x,i)=>`<div class="${i<=st?'done':''}">${x}</div>`).join('')}</div><button class="btn ghost" data-ask="${o.ref}">استفسر عن هذا الطلب</button></div>`}).join('');
+}
+
+/* رقم هاتف جزائري: جوال 05/06/07 + 8 أرقام، أو ثابت 01-04 + 7 أرقام */
+function normPhone(raw){
+  let s=raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s.\-()]/g,'');
+  s=s.replace(/^(\+|00)?213/,'0');
+  if(/^[567]\d{8}$/.test(s))s='0'+s;
+  return /^0[567]\d{8}$/.test(s)||/^0[1-4]\d{7}$/.test(s)?s:null;
+}
+function newRef(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return 'ع'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+(Math.floor(Math.random()*90)+10)}
+let lastRef='',lastN='',lastP='';
+$('phone').oninput=()=>{$('perr').textContent='';$('phone').removeAttribute('aria-invalid')};
+$('send').onclick=()=>{
+  const n=($('name').value+' '+$('fname').value).trim();
+  if(!$('name').value.trim()||!$('fname').value.trim()){toast('أدخل الاسم واللقب');return}
+  const p=normPhone($('phone').value);
+  if(!p){$('perr').textContent='رقم غير صحيح. مثال: 0791234567';$('phone').setAttribute('aria-invalid','true');$('phone').focus();return}
+  lastRef=newRef();lastN=n;lastP=p;$('ref').textContent=lastRef;
+  orders.unshift({ref:lastRef,t:Date.now(),s:orderLine(),price:S.calc.price});orders=orders.slice(0,20);saveOrders();
+  sendWA(n,p,lastRef);go('done')};
+$('again').onclick=()=>sendWA(lastN,lastP,lastRef);
+$('navwa').onclick=()=>{toast('جارٍ فتح واتساب…');waOpen('https://wa.me/'+CONFIG.whatsapp)};
+function sendWA(n,p,ref){
+ const c=S.calc,m=mixOf(S.g,S.mo),L=[];
+ L.push('*طلب علف جديد - علفي*','🔖 الرقم المرجعي: '+ref,'','👤 *الزبون*','الاسم واللقب: '+n,'الهاتف: '+p,'الولاية: '+($('wilaya').value.trim()||'-'),'الاستلام: '+$('how').value,'','🐾 *الحيوان والهدف*','النوع: '+ANIMALS[S.a].n,'العدد: '+c.heads+' رأس ('+c.size+')','المدة: '+c.days+' يوماً','الهدف: '+GOALS[S.g].n,'نوع التركيبة: '+MODES[S.mo].n,'','🧪 *الخلطة (النسبة والكمية)*');
+ Object.entries(m).sort((a,b)=>b[1]-a[1]).forEach(([k,pc])=>L.push('• '+ING[k].n+': '+pc+'% = '+(c.total*pc/100).toFixed(1)+' كغ'));
+ L.push('','الكمية الإجمالية: '+c.total+' كغ','البروتين التقديري: '+c.prot+'%','سعر الكغ التقديري: '+c.kgPrice+' دج','السعر التقديري: '+c.price.toLocaleString('ar-DZ')+' دج (دون التوصيل)');
+ const nt=$('note').value.trim();if(nt)L.push('','📝 ملاحظات: '+nt);
+ waOpen('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n')));
+}
+$('heads').oninput=calc;$('days').onchange=calc;$('size').onchange=calc;
+$('theme').onclick=()=>{const d=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);root.dataset.theme=d?'light':'dark';try{localStorage.setItem('olafi-theme',root.dataset.theme)}catch(e){}};
+
+/* تحديث اختياري للأسعار وحالات الطلبات من prices.json (يُتجاهل بصمت إن لم يوجد) */
+function loadRemote(){
+  try{fetch(CONFIG.pricesUrl,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||typeof j!=='object')return;
+    for(const k in (j.prices||{})){const v=+j.prices[k];if(ING[k]&&isFinite(v)&&v>0)ING[k].c=v}
+    if(isFinite(+j.margin)&&+j.margin>=1)CONFIG.margin=+j.margin;
+    if(j.statuses&&typeof j.statuses==='object')REMOTE.statuses=j.statuses;
+    calc();if($('v-orders').classList.contains('on'))renderOrders();
+  }).catch(()=>{})}catch(e){}
+}
+/* ===== محادثة المرشد ===== */
+const TOPICS={d:{n:'إسهال',q:'عندي حيوان مصاب بإسهال منذ يوم، ماذا أفعل؟'},b:{n:'انتفاخ',q:'بطن الحيوان منتفخ، ما العمل؟'},y:{n:'تغذية الصغار',q:'كيف أغذّي الصغار بعد الفطام؟'},v:{n:'التلقيح والوقاية',q:'ما برنامج الوقاية والتلقيح المناسب لقطيعي؟'},w:{n:'الولادة',q:'كيف أتحضّر لولادة الأنثى وما علامات الخطر؟'},f:{n:'حمى وخمول',q:'الحيوان خامل ويرفض الأكل وحرارته مرتفعة، ماذا أفعل؟'},p:{n:'طفيليات',q:'ما علامات الطفيليات الداخلية والخارجية وكيف أقي منها؟'},h:{n:'نظافة الحظيرة',q:'كيف أنظّف الحظيرة وأتحكم في الرطوبة؟'}};
+const URGENT=/نزيف|ينزف|منتفخ|انتفاخ|نفوق|نافق|ماتت|مات |اختناق|يختنق|يلهث|صعوبة.{0,3}التنفس|تشنج|ارتعاش|مشلول|لا يقوم|لا تقوم|لا يستطيع الوقوف|إجهاض|اجهاض|عسر.{0,3}ولادة|تسمم|سُمّ|لدغة|لا يرضع/;
+const ASK={hist:[],said:[],busy:false};
+function askKey(){return 'olafi-ask-'+new Date().toISOString().slice(0,10)}
+function askUsed(){try{return +localStorage.getItem(askKey())||0}catch(e){return 0}}
+function askBump(){try{localStorage.setItem(askKey(),String(askUsed()+1))}catch(e){}}
+function askLeft(){const l=Math.max(0,CONFIG.dailyAsks-askUsed());$('askLeft').textContent=CONFIG.chatUrl?`المتبقي اليوم: ${l} من ${CONFIG.dailyAsks} أسئلة.`:'';return l}
+function addMsg(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;const c=$('chat');c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+function vetOpen(){
+  const sel=id=>$(id).options[$(id).selectedIndex].text,to=(!$('vetPick').hidden&&$('vetSel').value)||CONFIG.vetWhatsapp||CONFIG.whatsapp,base='https://wa.me/'+to+'?text=';
+  let said=ASK.said.map(s=>s.slice(0,300));
+  const build=()=>{
+    const L=['السلام عليكم، أحتاج استشارة بيطرية.'];
+    if(said.length){
+      L.push('','🐾 الحيوان: '+sel('askAnimal')+' · العمر: '+sel('askAge'),'','📝 ما وصفه المربي:');
+      said.forEach((s,i)=>L.push((i+1)+'. '+s));
+      if(ASK.hist.some(m=>m.role==='assistant'))L.push('','ℹ️ تلقّى المربي إرشاداً عاماً من المرشد الآلي (دون أدوية).');
+    }
+    if(lastP)L.push('','📞 هاتفي: '+lastP);
+    return encodeURIComponent(L.join('\n'));
+  };
+  let t=build();
+  while(t.length>1500&&said.length>1){said.shift();t=build()}
+  if(t.length>1500){said=[said[0].slice(0,200)];t=build()}
+  waOpen(base+t);
+}
+$('vetBtn').onclick=vetOpen;$('vetBtn2').onclick=vetOpen;
+$('topics').innerHTML=Object.entries(TOPICS).map(([k,v])=>`<button class="chip sm" data-t="${k}">${v.n}</button>`).join('');
+$('topics').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('askText').value=TOPICS[b.dataset.t].q;$('askText').focus()};
+addMsg('bot','السلام عليكم 👋 أنا مرشد علفي. اختر حيوانك وعمره، ثم اكتب مشكلتك: ما الأعراض؟ منذ متى؟ وكم حيواناً مصاباً؟');
+if(!CONFIG.chatUrl)addMsg('sys','المرشد الآلي غير مفعّل بعد. يمكنك مراسلة البيطري عبر واتساب.');
+askLeft();
+async function askSend(){
+  if(ASK.busy)return;
+  const q=$('askText').value.trim();if(!q)return;
+  if(URGENT.test(q))$('askAlert').hidden=false;
+  addMsg('me',q);$('askText').value='';ASK.said.push(q);if(ASK.said.length>12)ASK.said.shift();
+  if(!CONFIG.chatUrl){addMsg('sys','المرشد غير مفعّل حالياً.');return}
+  if(askLeft()<=0){addMsg('sys','انتهى حدّك اليومي من الأسئلة. عُد غداً، أو راسل البيطري عبر واتساب.');return}
+  ASK.busy=true;$('askSend').disabled=true;
+  const wait=addMsg('bot','…جارٍ التفكير');
+  ASK.hist.push({role:'user',content:q});
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
+  try{
+    const r=await fetch(CONFIG.chatUrl,{method:'POST',headers:{'content-type':'application/json'},signal:ac.signal,
+      body:JSON.stringify({messages:ASK.hist.slice(-8),context:{animal:$('askAnimal').value,age:$('askAge').value}})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===429)throw new Error('rate');
+    if(!r.ok||!j.reply)throw new Error('fail');
+    wait.textContent=j.reply;ASK.hist.push({role:'assistant',content:j.reply});askBump();askLeft();
+  }catch(e){
+    ASK.hist.pop();
+    wait.className='msg sys';
+    wait.textContent=e.message==='rate'?'بلغت الحد اليومي من الأسئلة. عُد غداً أو راسل البيطري عبر واتساب.':e.name==='AbortError'?'تأخر الرد. أعد المحاولة، أو راسل البيطري عبر واتساب.':'تعذّر الحصول على الرد الآن. تحقق من الإنترنت وأعد المحاولة.';
+  }finally{clearTimeout(to);ASK.busy=false;$('askSend').disabled=false;$('chat').scrollTop=$('chat').scrollHeight}
+}
+$('askSend').onclick=askSend;
+$('askText').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askSend()}};
+
+/* ===== المحتوى: البيطريون وثقافة عامة ===== */
+const API=()=>CONFIG.chatUrl.replace(/\/+$/,'');
+let CONTENT={vets:[],articles:[],t:0},LF='all';
+async function api(path,opt={}){
+  const h={...(opt.headers||{})};if(ADM.token&&path.startsWith('/admin'))h.authorization='Bearer '+ADM.token;
+  const r=await fetch(API()+path,{...opt,headers:h});let j=null;try{j=await r.json()}catch(e){}
+  return{ok:r.ok,status:r.status,j};
+}
+function mk(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function fillVets(){
+  const s=$('vetSel');s.textContent='';
+  CONTENT.vets.forEach(v=>{const o=document.createElement('option');o.value=v.phone;o.textContent=v.name+(v.wilaya?' — '+v.wilaya:'');s.appendChild(o)});
+  $('vetPick').hidden=!CONTENT.vets.length;
+}
+async function loadContent(force){
+  if(!CONFIG.chatUrl)return false;
+  if(!force&&CONTENT.t&&Date.now()-CONTENT.t<60000)return true;
+  try{const r=await api('/content');if(!r.ok||!r.j)return false;
+    CONTENT={vets:r.j.vets||[],articles:r.j.articles||[],t:Date.now()};fillVets();return true}catch(e){return false}
+}
+const ALAB=[['all','الكل'],['sheep','🐑 غنم'],['goat','🐐 ماعز'],['cow','🐄 بقر'],['rabbit','🐇 أرانب']];
+function renderLearn(){
+  $('learnFilter').innerHTML=ALAB.map(([k,n])=>`<button class="chip sm" data-f="${k}" aria-pressed="${LF===k}">${n}</button>`).join('');
+  const L=$('learnItems');L.textContent='';
+  const arts=CONTENT.articles.filter(a=>LF==='all'||a.animal==='all'||a.animal===LF);
+  if(!arts.length){L.appendChild(mk('div','empty',CONTENT.articles.length?'لا توجد مقالات لهذا الحيوان.':'لا توجد مقالات بعد.'));return}
+  arts.forEach(a=>{const b=mk('button','acard');b.dataset.id=a.id;b.append(mk('b',null,a.title),mk('span',null,a.summary||''));L.appendChild(b)});
+}
+async function openLearn(){
+  $('learnArt').hidden=true;$('learnList').hidden=false;
+  if(!CONFIG.chatUrl){$('learnItems').textContent='';$('learnFilter').textContent='';$('learnItems').appendChild(mk('div','empty','هذا القسم غير مفعّل بعد.'));return}
+  if(!CONTENT.t){$('learnItems').textContent='';$('learnItems').appendChild(mk('div','empty','جارٍ التحميل…'))}
+  const ok=await loadContent();
+  if(!ok&&!CONTENT.t){$('learnFilter').textContent='';$('learnItems').textContent='';$('learnItems').appendChild(mk('div','empty','تعذّر تحميل المقالات. تحقق من الإنترنت وأعد المحاولة.'));return}
+  renderLearn();
+}
+$('learnFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(b){LF=b.dataset.f;renderLearn()}};
+$('learnItems').onclick=e=>{const b=e.target.closest('.acard');if(b)showArt(b.dataset.id)};
+function showArt(id){
+  const a=CONTENT.articles.find(x=>x.id===id);if(!a)return;
+  const box=$('learnArt');box.textContent='';
+  const back=mk('button','btn ghost sm','← رجوع');back.onclick=()=>{box.hidden=true;$('learnList').hidden=false;scrollTo(0,0)};
+  box.append(back,mk('h2',null,a.title));
+  box.firstChild.style.marginBottom='8px';box.children[1].style.marginTop='10px';
+  if(a.img){const im=mk('img');im.alt=a.title;im.loading='lazy';im.src=API()+'/file/img/'+a.id+'?v='+a.updated;box.appendChild(im)}
+  [['الأعراض',a.symptoms],['الأسباب',a.causes],['طرق الوقاية',a.prevention],['ما تفعله الآن',a.action],['متى تستدعي البيطري',a.vet]].forEach(([h,t])=>{
+    if(t){box.append(mk('h3',null,h),mk('p',null,t))}});
+  if(a.pdf){const l=mk('a','btn gold','⬇️ تحميل المقال PDF');l.href=API()+'/file/pdf/'+a.id+'?v='+a.updated;l.target='_blank';l.rel='noopener';box.appendChild(l)}
+  box.appendChild(mk('div','note','معلومات عامة للتوعية، ولا تغني عن استشارة الطبيب البيطري.'));
+  const v=mk('button','btn ghost','تحدث مع بيطري عبر واتساب');v.onclick=vetOpen;box.appendChild(v);
+  $('learnList').hidden=true;box.hidden=false;scrollTo(0,0);
+}
+
+/* ===== لوحة الإدارة (7 نقرات على «علفي») ===== */
+const ADM={token:'',vets:[],arts:[],edit:null};
+let taps=0,tapT;
+document.querySelector('header h1').addEventListener('click',()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=7){taps=0;go('admin')}});
+function admLogout(msg){ADM.token='';$('admPanel').hidden=true;$('admLogin').hidden=false;if(msg)toast(msg)}
+async function admCall(path,opt){const r=await api(path,opt);if(r.status===401){admLogout("انتهت الجلسة، سجّل الدخول من جديد");throw new Error('auth')}return r}
+$('admGo').onclick=async()=>{
+  const err=m=>$('admErr').textContent=m;err('');
+  if(!CONFIG.chatUrl){err('الوسيط غير مضبوط في الصفحة (chatUrl).');return}
+  try{
+    const r=await api('/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('admEmail').value.trim(),password:$('admPass').value})});
+    if(r.status===429){err('محاولات كثيرة. انتظر 15 دقيقة.');return}
+    if(r.status===503){err('الإدارة غير مفعّلة في الوسيط.');return}
+    if(!r.ok||!r.j||!r.j.token){err('البريد أو كلمة المرور غير صحيحة.');return}
+    ADM.token=r.j.token;$('admPass').value='';
+    await loadContent(true);ADM.vets=JSON.parse(JSON.stringify(CONTENT.vets));ADM.arts=JSON.parse(JSON.stringify(CONTENT.articles));
+    $('admLogin').hidden=true;$('admPanel').hidden=false;admRender();
+  }catch(e){err('تعذّر الاتصال بالوسيط.')}
+};
+$("admOut").onclick=()=>{admLogout();go("home")};
+function admRender(){
+  const V=$('vetList');V.textContent='';
+  if(!ADM.vets.length)V.appendChild(mk('div','note','لا يوجد بيطريون بعد.'));
+  ADM.vets.forEach(v=>{const row=mk('div','arow'),info=mk('div');info.append(mk('b',null,v.name),mk('small',null,(v.wilaya||'—')+' · '+v.phone));
+    const d=mk('button','btn ghost sm','حذف');d.onclick=async()=>{if(!confirm('حذف '+v.name+'؟'))return;ADM.vets=ADM.vets.filter(x=>x.id!==v.id);await saveVets()};row.append(info,d);V.appendChild(row)});
+  const A=$('artList');A.textContent='';
+  if(!ADM.arts.length)A.appendChild(mk('div','note','لا توجد مقالات بعد.'));
+  ADM.arts.forEach(a=>{const row=mk('div','arow'),info=mk('div');info.append(mk('b',null,a.title),mk('small',null,(ALAB.find(x=>x[0]===a.animal)||ALAB[0])[1]+(a.img?' · 🖼':'')+(a.pdf?' · PDF':'')));
+    const e=mk('button','btn ghost sm','تعديل');e.onclick=()=>openForm(a);row.append(info,e);A.appendChild(row)});
+}
+async function saveVets(){
+  try{const r=await admCall('/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'vets',data:ADM.vets})});
+    if(!r.ok||!r.j){toast('تعذّر الحفظ');return false}
+    ADM.vets=r.j.vets;CONTENT.t=0;admRender();toast('تم الحفظ');return true}catch(e){return false}
+}
+$('vAdd').onclick=async()=>{
+  const n=$('vName').value.trim(),p=normPhone($('vPhone').value);$('vErr').textContent='';
+  if(!n){$('vErr').textContent='أدخل اسم البيطري.';return}
+  if(!p){$('vErr').textContent='رقم غير صحيح. مثال: 0791234567';return}
+  ADM.vets.push({id:uid(),name:n,wilaya:$('vWil').value.trim(),phone:'213'+p.slice(1)});
+  if(await saveVets()){$('vName').value='';$('vWil').value='';$('vPhone').value=''}
+};
+function uid(){return Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4)}
+function openForm(a){
+  ADM.edit=a?{...a}:{id:uid(),animal:'all'};const x=ADM.edit;
+  $('aFormTitle').textContent=a?'تعديل مقال':'مقال جديد';
+  $('aTitle').value=x.title||'';$('aAnimal').value=x.animal||'all';$('aSum').value=x.summary||'';$('aSym').value=x.symptoms||'';$('aCause').value=x.causes||'';$('aPrev').value=x.prevention||'';$('aAct').value=x.action||'';$('aVet').value=x.vet||'';
+  $('aImg').value='';$('aPdf').value='';$('aImgRm').checked=false;$('aPdfRm').checked=false;
+  $('aImgRmL').hidden=!x.img;$('aPdfRmL').hidden=!x.pdf;$('aDel').hidden=!a;$('aErr').textContent='';
+  $('aForm').hidden=false;$('aForm').scrollIntoView({behavior:'smooth'});
+}
+$('aNew').onclick=()=>openForm(null);
+$('aCancel').onclick=()=>{$('aForm').hidden=true;ADM.edit=null};
+function compressImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);let w=im.width,h=im.height;const m=1000;if(Math.max(w,h)>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.8;
+    const t=()=>c.toBlob(b=>{if(!b)return rej(new Error('img'));if(b.size>400000){if(q>.35){q-=.1;t()}else rej(new Error('big'))}else res(b)},'image/jpeg',q);t()};
+  im.onerror=()=>rej(new Error('img'));im.src=u})}
+async function upFile(kind,id,body){
+  const r=await admCall('/admin/file?kind='+kind+'&id='+id,{method:'POST',headers:{'content-type':'application/octet-stream'},body});
+  if(!r.ok)throw new Error('upload');
+}
+$('aSave').onclick=async()=>{
+  const err=m=>$('aErr').textContent=m;err('');const x=ADM.edit;if(!x)return;
+  const title=$('aTitle').value.trim();if(!title){err('أدخل عنوان المقال.');return}
+  const pdf=$('aPdf').files[0],img=$('aImg').files[0];
+  if(pdf&&(pdf.type!=='application/pdf'||pdf.size>2*1024*1024)){err('ملف PDF يجب ألا يتجاوز 2 ميغابايت.');return}
+  $('aSave').disabled=true;
+  try{
+    if(img){let b;try{b=await compressImg(img)}catch(e){err('تعذّر ضغط الصورة. جرّب صورة أخرى.');return}await upFile('img',x.id,b)}
+    if(pdf)await upFile('pdf',x.id,pdf);
+    const art={...x,title,animal:$('aAnimal').value,summary:$('aSum').value.trim(),symptoms:$('aSym').value.trim(),causes:$('aCause').value.trim(),prevention:$('aPrev').value.trim(),action:$('aAct').value.trim(),vet:$('aVet').value.trim(),updated:Date.now(),
+      removeImg:$('aImgRm').checked&&!img,removePdf:$('aPdfRm').checked&&!pdf};
+    const list=ADM.arts.some(a=>a.id===x.id)?ADM.arts.map(a=>a.id===x.id?art:a):[...ADM.arts,art];
+    const r=await admCall('/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'articles',data:list})});
+    if(!r.ok||!r.j){err('تعذّر الحفظ.');return}
+    ADM.arts=r.j.articles;CONTENT.t=0;$('aForm').hidden=true;ADM.edit=null;admRender();toast('تم حفظ المقال');
+  }catch(e){if(e.message!=='auth')err('تعذّر الرفع أو الحفظ. تحقق من الاتصال وأعد المحاولة.')}
+  finally{$('aSave').disabled=false}
+};
+$('aDel').onclick=async()=>{
+  const x=ADM.edit;if(!x||!confirm('حذف هذا المقال نهائياً؟'))return;
+  try{const r=await admCall('/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'articles',data:ADM.arts.filter(a=>a.id!==x.id)})});
+    if(!r.ok||!r.j){$('aErr').textContent='تعذّر الحذف.';return}
+    ADM.arts=r.j.articles;CONTENT.t=0;$('aForm').hidden=true;ADM.edit=null;admRender();toast('تم الحذف')}catch(e){}
+};
+
+chips('animals',ANIMALS,'a');chips('goals',GOALS,'g');chips('modes',MODES,'mo');calc();loadRemote();loadContent();
+</script>
+</body>
+</html>
